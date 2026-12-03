@@ -1020,6 +1020,10 @@ static void read_png_stream(FILE *f, Image *img, xbool_t force_bpc8) {
                default: ; /* No special action needed for PNG_PR_NONE. */
                 dp = dpend;
               }
+              /* Advance to the next row even if the predictor left dp
+               * unchanged, e.g. PNG_PR_UP in the first row.
+               */
+              dp = dpend;
               /* We don't do `dp[-1] &= right_and_byte;' here, because it
                * would affect the output of the predictor in the next row.
                */
