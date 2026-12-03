@@ -60,6 +60,8 @@ do_png_test hello.indexed4pngout.png png_test.tmp.ppm hello.rgb8.ppm
 do_png_test hello.rgb8allpreds.png png_test.tmp.ppm hello.rgb8.ppm
 # The first row uses the Up predictor, which is a no-op there.
 do_png_test up.gray8upfirst.png png_test.tmp.pgm up.gray8.pgm
+# Rows no wider than a pixel, with the Sub predictor.
+do_png_test narrow.gray8sub.png png_test.tmp.pgm narrow.gray8.pgm
 
 do_png_test chess.gray1.png png_test.tmp.pbm chess.gray1.pbm
 do_png_test chess.gray2.png png_test.tmp.pgm chess.gray1.pgm
